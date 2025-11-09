@@ -1,0 +1,14 @@
+package com.vroomcars.dto;
+
+
+import java.math.BigDecimal;
+
+
+public class CarDto {
+public Long id;
+public String make;
+public String model;
+public int seats;
+public BigDecimal pricePerDay;
+public String imageUrl;
+}

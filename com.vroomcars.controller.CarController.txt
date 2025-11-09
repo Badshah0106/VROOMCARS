@@ -1,0 +1,28 @@
+package com.vroomcars.controller;
+
+
+import com.vroomcars.model.Car;
+import com.vroomcars.repository.CarRepository;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
+
+@RestController
+@RequestMapping("/api/cars")
+@CrossOrigin
+public class CarController {
+private final CarRepository repo;
+public CarController(CarRepository repo){this.repo = repo;}
+
+
+@GetMapping
+public List<Car> listAll(){ return repo.findAll(); }
+
+
+@GetMapping("/available")
+public List<Car> listAvailable(){ return repo.findByAvailableTrue(); }
+
+
+@GetMapping("/{id}")
+public Car get(@PathVariable Long id){ return repo.findById(id).orElse(null); }
+}

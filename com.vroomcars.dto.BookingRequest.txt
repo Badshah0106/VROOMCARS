@@ -1,0 +1,14 @@
+package com.vroomcars.dto;
+
+
+import java.time.LocalDate;
+
+
+public class BookingRequest {
+public Long carId;
+public String name;
+public String email;
+public String phone;
+public LocalDate startDate;
+public LocalDate endDate;
+}
